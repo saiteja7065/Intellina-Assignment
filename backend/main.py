@@ -352,3 +352,24 @@ def plan_create(body: PlanRequest, user: User = Depends(get_current_user), db: S
 @app.get("/api/progress")
 def progress(user: User = Depends(get_current_user), db: Session = Depends(get_db)):
     return get_progress(db, user.id)
+
+
+# ---------------------------------------------------------------------------
+# Hosting: serve the built React app (frontend/dist) from this same server,
+# so one deployed URL serves both the UI and /api. Skipped in local dev,
+# where Vite serves the UI on :5173 and proxies /api here.
+# ---------------------------------------------------------------------------
+FRONTEND_DIST = BASE_DIR / "frontend" / "dist"
+
+if FRONTEND_DIST.is_dir():
+    from fastapi.responses import FileResponse
+
+    @app.get("/{full_path:path}", include_in_schema=False)
+    def serve_frontend(full_path: str):
+        if full_path.startswith("api/"):
+            raise HTTPException(status_code=404, detail="Not found")
+        file = (FRONTEND_DIST / full_path).resolve()
+        if full_path and file.is_file() and file.is_relative_to(FRONTEND_DIST.resolve()):
+            return FileResponse(file)
+        # Client-side routes (/quiz, /gap-report, ...) all load the SPA shell.
+        return FileResponse(FRONTEND_DIST / "index.html")

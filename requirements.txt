@@ -1,20 +1,22 @@
+# Versions pinned to the ones the app was built and tested with.
+
 # Backend API
-fastapi
-uvicorn[standard]
-python-multipart        # required by FastAPI for file upload endpoints (Step 2)
+fastapi==0.165.0
+uvicorn[standard]==0.54.0
+python-multipart==0.0.34   # required by FastAPI for file upload endpoints (Step 2)
 
 # Database
-sqlalchemy
+sqlalchemy==2.1.9
 
 # Vector store
-chromadb
+chromadb==1.5.9
 
 # AI orchestration (Google Gemini)
-google-genai
+google-genai==3.6.1
 
 # Document parsing
-pymupdf
+pymupdf==2.2
 
 # Config / schemas
-python-dotenv
-pydantic
+python-dotenv==1.2.4
+pydantic==2.14.4
