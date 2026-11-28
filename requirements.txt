@@ -1,0 +1,20 @@
+# Backend API
+fastapi
+uvicorn[standard]
+python-multipart        # required by FastAPI for file upload endpoints (Step 2)
+
+# Database
+sqlalchemy
+
+# Vector store
+chromadb
+
+# AI orchestration (Google Gemini)
+google-genai
+
+# Document parsing
+pymupdf
+
+# Config / schemas
+python-dotenv
+pydantic

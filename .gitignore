@@ -1,0 +1,8 @@
+.env
+.venv/
+__pycache__/
+storage/uploads/*
+storage/chroma_db/*
+storage/study_app.db
+frontend/node_modules/
+frontend/dist/
