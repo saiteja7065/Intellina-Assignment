@@ -9,6 +9,10 @@ updates itself after every retake.
 **Stack:** React + Tailwind CSS, FastAPI + Uvicorn, SQLite (SQLAlchemy), ChromaDB,
 Google GenAI SDK (Gemini), PyMuPDF.
 
+**Live demo:** https://gapfinder-ai-a7os.onrender.com (free hosting: the first visit after
+a quiet spell takes about 50 seconds to wake up, and uploaded data resets when the server
+restarts — upload the three PDFs in `sample_data/` to try it.)
+
 **Demo login:** `student@demo.com` / `demo123`
 
 ---
